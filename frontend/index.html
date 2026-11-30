@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniGram — Your Campus. Your Community.</title>
+    <meta name="description" content="UniGram is the exclusive university-only social media platform for students, faculty, and campus communities.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/feed.css">
+    <link rel="stylesheet" href="/css/chat.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/darkmode.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app" class="app-layout">
+        
+        <!-- ==================== INSTAGRAM-STYLE DESKTOP SIDEBAR ==================== -->
+        <aside class="sidebar desktop-only" id="mainSidebar">
+            <div class="sidebar-header">
+                <div class="ig-brand-logo" onclick="navigateTo('feed')">
+                    <span class="ig-brand-text">UniGram</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="sidebar-nav">
+                <a href="#feed" class="nav-item active" data-view="feed" onclick="navigateTo('feed')">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#discover" class="nav-item" data-view="discover" onclick="navigateTo('discover')">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#events" class="nav-item" data-view="events" onclick="navigateTo('events')">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <span>Events</span>
+                </a>
+                <a href="#messages" class="nav-item" data-view="messages" onclick="navigateTo('messages')">
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <span>Messages</span>
+                    <span class="nav-badge" id="messagesBadge" style="display:none;">0</span>
+                </a>
+                <a href="#notifications" class="nav-item" data-view="notifications" onclick="navigateTo('notifications')">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Notifications</span>
+                    <span class="nav-badge" id="notifBadge" style="display:none;">0</span>
+                </a>
+                <a href="javascript:void(0)" class="nav-item" onclick="openCreatePostModal()">
+                    <i class="fa-regular fa-square-plus"></i>
+                    <span>Create</span>
+                </a>
+                <a href="#admin" class="nav-item admin-only" data-view="admin" style="display:none;" onclick="navigateTo('admin')">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#moderation" class="nav-item mod-only" data-view="moderation" style="display:none;" onclick="navigateTo('moderation')">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Moderation</span>
+                </a>
+                <a href="#profile" class="nav-item" data-view="profile" id="navProfileLink" onclick="navigateTo('profile')">
+                    <img src="/uploads/avatars/default.png" alt="Profile" class="nav-avatar-icon" id="sidebarUserAvatar">
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <!-- Bottom More Menu Button (Instagram Style) -->
+            <div class="sidebar-bottom-wrap">
+                <button class="nav-item more-menu-btn" id="sidebarMoreBtn" onclick="toggleUserDropdown(event)">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>More</span>
+                </button>
+
+                <!-- Instagram More Dropdown Menu -->
+                <div class="user-dropdown-menu ig-more-dropdown" id="userDropdownMenu">
+                    <button onclick="navigateTo('profile'); closeUserDropdown();">
+                        <i class="fa-solid fa-user"></i> <span>Profile</span>
+                    </button>
+                    <button onclick="openSettingsModal(); closeUserDropdown();">
+                        <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                    </button>
+                    <button onclick="toggleTheme()">
+                        <i class="fa-solid fa-moon" id="themeDropdownIcon"></i> <span>Switch Appearance</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button onclick="openDemoSwitcherModal(); closeUserDropdown();">
+                        <i class="fa-solid fa-arrows-rotate"></i> <span>Switch Account</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="text-danger" onclick="handleLogout()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Log out</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==================== MOBILE TOP BAR ==================== -->
+        <header class="mobile-topbar mobile-only">
+            <div class="mobile-brand" onclick="navigateTo('feed')">
+                <div class="logo-icon small">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="brand-name">UniGram</span>
+            </div>
+            <div class="mobile-actions">
+                <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+                    <i class="fa-solid fa-moon" id="mobileThemeIcon"></i>
+                </button>
+                <button class="icon-btn" onclick="navigateTo('notifications')" title="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="dot-badge" id="mobileNotifDot" style="display:none;"></span>
+                </button>
+                <button class="icon-btn" onclick="navigateTo('messages')" title="Messages">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span class="dot-badge" id="mobileMsgDot" style="display:none;"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+        <main class="main-content" id="mainContent">
+            
+            <!-- 1. FEED VIEW -->
+            <section id="view-feed" class="app-view active">
+                <div class="feed-layout">
+                    <div class="feed-main-col">
+                        
+                        <!-- Stories Bar Carousel -->
+                        <div class="stories-wrapper card">
+                            <div class="stories-scroll" id="storiesContainer">
+                                <!-- Create story item -->
+                                <div class="story-item create-story" onclick="openCreateStoryModal()">
+                                    <div class="story-avatar-wrap add-story-btn">
+                                        <img src="/uploads/avatars/default.png" alt="You" id="myStoryAvatar">
+                                        <div class="plus-icon"><i class="fa-solid fa-plus"></i></div>
+                                    </div>
+                                    <span class="story-username">Your Story</span>
+                                </div>
+                                <!-- Dynamic stories inserted by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Posts Stream Container -->
+                        <div class="posts-stream" id="postsContainer">
+                            <!-- Dynamic Post Cards loaded by feed.js -->
+                            <div class="skeleton-post card">
+                                <div class="skeleton-header"></div>
+                                <div class="skeleton-image"></div>
+                                <div class="skeleton-text"></div>
+                            </div>
+                        </div>
+
+                        <!-- Infinite Scroll / Load More Trigger -->
+                        <div class="feed-loader" id="feedLoader" style="display:none;">
+                            <div class="spinner"></div>
+                            <span>Loading more campus stories...</span>
+                        </div>
+                    </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. EXPLORE & DISCOVER VIEW -->
+            <section id="view-discover" class="app-view">
+                <div class="discover-layout">
+                    <!-- Search Header Bar -->
+                    <div class="search-header-card card">
+                        <div class="search-input-wrap">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="globalSearchInput" placeholder="Search students, professors, #hashtags, events, or clubs..." oninput="handleSearchInput(event)">
+                            <button class="clear-search-btn" id="clearSearchBtn" onclick="clearSearch()" style="display:none;">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <div class="search-filter-pills">
+                            <button class="filter-pill active" data-filter="all" onclick="setSearchFilter('all')">All</button>
+                            <button class="filter-pill" data-filter="users" onclick="setSearchFilter('users')"><i class="fa-solid fa-user-graduate"></i> Students & Faculty</button>
+                            <button class="filter-pill" data-filter="posts" onclick="setSearchFilter('posts')"><i class="fa-solid fa-images"></i> Posts</button>
+                            <button class="filter-pill" data-filter="events" onclick="setSearchFilter('events')"><i class="fa-solid fa-calendar"></i> Events</button>
+                            <button class="filter-pill" data-filter="clubs" onclick="setSearchFilter('clubs')"><i class="fa-solid fa-people-group"></i> Clubs</button>
+                        </div>
+                    </div>
+
+                    <!-- Search Results or Discover Grids -->
+                    <div id="searchResultsContainer" class="search-results-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <!-- Trending Spotlight Grid (Default when search is empty) -->
+                    <div id="discoverDefaultGrid" class="discover-grid-section">
+                        <h3 class="section-heading"><i class="fa-solid fa-fire text-danger"></i> Trending on Campus</h3>
+                        <div class="explore-media-grid" id="exploreMediaGrid">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. DIRECT MESSAGES VIEW -->
+            <section id="view-messages" class="app-view">
+                <div class="messenger-container card">
+                    <!-- Messenger Conversations Sidebar -->
+                    <div class="messenger-sidebar" id="messengerSidebar">
+                        <div class="messenger-header">
+                            <h2>Direct Messages</h2>
+                            <button class="icon-btn btn-primary" onclick="openNewChatModal()" title="Start Conversation">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                        </div>
+                        <div class="conv-search-wrap">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" placeholder="Search chats..." id="convSearchInput" oninput="filterConversations(event)">
+                        </div>
+                        <div class="conversations-list" id="conversationsList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Active Chat Area -->
+                    <div class="messenger-chat-area" id="messengerChatArea">
+                        <!-- Empty Chat Placeholder -->
+                        <div class="chat-placeholder" id="chatPlaceholder">
+                            <div class="placeholder-icon"><i class="fa-solid fa-comments"></i></div>
+                            <h3>Private Student Messaging</h3>
+                            <p>End-to-end encrypted campus messaging for coursework, club discussions, and campus socializing.</p>
+                            <button class="btn btn-primary" onclick="openNewChatModal()">Send a Message</button>
+                        </div>
+
+                        <!-- Active Conversation View (Hidden initially) -->
+                        <div class="active-chat-wrapper" id="activeChatWrapper" style="display:none;">
+                            <div class="chat-header">
+                                <button class="mobile-only back-conv-btn" onclick="backToConversationsList()">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                                <img src="/uploads/avatars/default.png" alt="Avatar" class="avatar-sm" id="chatHeaderAvatar">
+                                <div class="chat-header-info">
+                                    <span class="chat-header-title" id="chatHeaderTitle">Chat Name</span>
+                                    <span class="chat-header-status" id="chatHeaderStatus"><span class="status-dot online"></span> Active now</span>
+                                </div>
+                                <div class="chat-header-actions">
+                                    <button class="icon-btn" onclick="openReportModal('user', currentActiveChatUserId)" title="Report User">
+                                        <i class="fa-solid fa-flag"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="chat-messages-body" id="chatMessagesBody">
+                                <!-- Messages rendered dynamically -->
+                            </div>
+
+                            <div class="chat-composer-bar">
+                                <button class="icon-btn" onclick="triggerChatFileUpload()" title="Attach Photo/Media">
+                                    <i class="fa-solid fa-paperclip"></i>
+                                </button>
+                                <input type="file" id="chatFileInput" accept="image/*,video/*" style="display:none;" onchange="handleChatFileUpload(event)">
+                                <input type="text" id="chatMessageInput" placeholder="Type a message..." onkeydown="handleChatInputKeyDown(event)">
+                                <button class="btn btn-primary btn-send-msg" onclick="sendChatMessage()">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. NOTIFICATIONS VIEW -->
+            <section id="view-notifications" class="app-view">
+                <div class="notifications-container card">
+                    <div class="notifications-header">
+                        <h2>Notifications</h2>
+                        <button class="btn btn-secondary btn-sm" onclick="markAllNotificationsRead()">
+                            <i class="fa-solid fa-check-double"></i> Mark all as read
+                        </button>
+                    </div>
+                    <div class="notifications-list" id="notificationsList">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. CAMPUS EVENTS VIEW -->
+            <section id="view-events" class="app-view">
+                <div class="events-container">
+                    <div class="events-hero-card card">
+                        <div class="hero-content">
+                            <h2><i class="fa-solid fa-calendar-star text-primary"></i> Campus Events & Student Clubs</h2>
+                            <p>Discover campus hackathons, cultural festivals, tech talks, and join student-led societies.</p>
+                        </div>
+                        <div class="events-header-actions">
+                            <button class="btn btn-primary" onclick="openCreateEventModal()">
+                                <i class="fa-solid fa-calendar-plus"></i> Host Event
+                            </button>
+                            <button class="btn btn-secondary" onclick="openCreateClubModal()">
+                                <i class="fa-solid fa-people-group"></i> Create Club
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Events vs Clubs Toggle Bar -->
+                    <div class="events-tabs-switcher">
+                        <button class="events-switch-tab active" id="tabEventsToggle" onclick="switchEventsSubTab('events')">
+                            <i class="fa-solid fa-calendar-days"></i> Upcoming Events
+                        </button>
+                        <button class="events-switch-tab" id="tabClubsToggle" onclick="switchEventsSubTab('clubs')">
+                            <i class="fa-solid fa-people-group"></i> Clubs & Societies
+                        </button>
+                    </div>
+
+                    <!-- Sub-Section: Events -->
+                    <div id="eventsSubView">
+                        <div class="event-categories-pills">
+                            <button class="event-cat-btn active" data-cat="All" onclick="filterEvents('All')">All Events</button>
+                            <button class="event-cat-btn" data-cat="Technology" onclick="filterEvents('Technology')">Technology & Hackathons</button>
+                            <button class="event-cat-btn" data-cat="Culture & Arts" onclick="filterEvents('Culture & Arts')">Arts & Music</button>
+                            <button class="event-cat-btn" data-cat="Career" onclick="filterEvents('Career')">Career & Internships</button>
+                            <button class="event-cat-btn" data-cat="Engineering" onclick="filterEvents('Engineering')">Engineering & Robotics</button>
+                            <button class="event-cat-btn" data-cat="Sports" onclick="filterEvents('Sports')">Sports & Athletics</button>
+                        </div>
+
+                        <div class="events-grid" id="eventsGridContainer">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Sub-Section: Clubs & Societies -->
+                    <div id="clubsSubView" style="display:none;">
+                        <div class="clubs-grid" id="clubsGridContainer">
+                            <!-- Rendered dynamically by clubs.js -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. INSTAGRAM-STYLE REALISTIC USER PROFILE VIEW -->
+            <section id="view-profile" class="app-view">
+                <div class="ig-profile-wrapper">
+                    <!-- Top Profile Header -->
+                    <header class="ig-profile-header">
+                        <!-- Left: Big Story Avatar -->
+                        <div class="ig-avatar-section">
+                            <div class="ig-avatar-ring">
+                                <img src="/uploads/avatars/default.png" alt="Profile" class="ig-avatar-img" id="profilePageAvatar">
+                            </div>
+                        </div>
+
+                        <!-- Right: Details, Actions & Stats -->
+                        <div class="ig-info-section">
+                            <!-- Top Row: Username & Actions -->
+                            <div class="ig-user-header-row">
+                                <div class="ig-username-badge-wrap">
+                                    <h2 class="ig-profile-username" id="profileUsername">@username</h2>
+                                    <span class="ig-verified-icon" id="profileVerifiedIcon" title="Verified Campus Member">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    </span>
+                                </div>
+                                <div class="ig-profile-actions" id="profileActionButtons">
+                                    <!-- Populated dynamically (Edit Profile / Follow / Message / Settings) -->
+                                </div>
+                            </div>
+
+                            <!-- Middle Row: Stats (Posts, Followers, Following) -->
+                            <ul class="ig-stats-counter-list">
+                                <li>
+                                    <span class="stat-num" id="profilePostsCount">0</span>
+                                    <span class="stat-lbl">posts</span>
+                                </li>
+                                <li class="clickable" onclick="openFollowersModal('followers')">
+                                    <span class="stat-num" id="profileFollowersCount">0</span>
+                                    <span class="stat-lbl">followers</span>
+                                </li>
+                                <li class="clickable" onclick="openFollowersModal('following')">
+                                    <span class="stat-num" id="profileFollowingCount">0</span>
+                                    <span class="stat-lbl">following</span>
+                                </li>
+                            </ul>
+
+                            <!-- Bottom Row: Bio & Academic Credentials -->
+                            <div class="ig-bio-block">
+                                <div class="ig-fullname-row">
+                                    <h3 class="ig-profile-fullname" id="profileFullName">Student Name</h3>
+                                    <span class="ig-role-tag" id="profileRoleBadge">STUDENT</span>
+                                </div>
+                                <div class="ig-academic-info-pill" id="profileAcademicPill">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                    <span id="profileAcademicInfo">Computer Science • 3rd Year • B.S.</span>
+                                </div>
+                                <div class="ig-bio-description" id="profileBio">
+                                    Welcome to my campus profile!
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Story Highlights Tray -->
+                    <div class="ig-highlights-container">
+                        <div class="ig-highlight-item" onclick="showToast('Campus quad moments', 'info')">
+                            <div class="ig-highlight-circle">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span class="ig-highlight-label">Campus</span>
+                        </div>
+                        <div class="ig-highlight-item" onclick="showToast('Research labs & projects', 'info')">
+                            <div class="ig-highlight-circle">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <span class="ig-highlight-label">Labs</span>
+                        </div>
+                        <div class="ig-highlight-item" onclick="showToast('Hackathons & competitions', 'info')">
+                            <div class="ig-highlight-circle">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <span class="ig-highlight-label">Hackathons</span>
+                        </div>
+                        <div class="ig-highlight-item" onclick="showToast('Campus clubs & fest', 'info')">
+                            <div class="ig-highlight-circle">
+                                <i class="fa-solid fa-masks-theater"></i>
+                            </div>
+                            <span class="ig-highlight-label">Events</span>
+                        </div>
+                    </div>
+
+                    <!-- Instagram Tabs Divider & Navigation -->
+                    <div class="ig-profile-tabs-bar">
+                        <button class="ig-tab-button active" data-tab="posts" onclick="switchProfileTab('posts')">
+                            <i class="fa-solid fa-table-cells"></i>
+                            <span>POSTS</span>
+                        </button>
+                        <button class="ig-tab-button" data-tab="media" onclick="switchProfileTab('media')">
+                            <i class="fa-solid fa-film"></i>
+                            <span>REELS / MEDIA</span>
+                        </button>
+                        <button class="ig-tab-button" data-tab="saved" id="profileSavedTabBtn" onclick="switchProfileTab('saved')">
+                            <i class="fa-regular fa-bookmark"></i>
+                            <span>SAVED</span>
+                        </button>
+                    </div>
+
+                    <!-- Instagram 3-Column Square Posts Grid -->
+                    <div class="ig-posts-matrix" id="profilePostsGrid">
+                        <!-- Populated dynamically as 3-column square grid tiles -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. MODERATION DESK VIEW (MODERATOR & ADMIN ONLY) -->
+            <section id="view-moderation" class="app-view">
+                <div class="admin-container">
+                    <div class="admin-header-card card">
+                        <div class="admin-title-row">
+                            <div>
+                                <h2><i class="fa-solid fa-shield-halved text-warning"></i> Campus Moderation Desk</h2>
+                                <p>Review reported user content, handle community guidelines violations, and manage campus safety.</p>
+                            </div>
+                            <div class="status-filters">
+                                <button class="btn btn-secondary btn-sm active" data-modstatus="pending" onclick="loadModerationReports('pending')">Pending</button>
+                                <button class="btn btn-secondary btn-sm" data-modstatus="reviewing" onclick="loadModerationReports('reviewing')">In Review</button>
+                                <button class="btn btn-secondary btn-sm" data-modstatus="resolved" onclick="loadModerationReports('resolved')">Resolved</button>
+                                <button class="btn btn-secondary btn-sm" data-modstatus="all" onclick="loadModerationReports('all')">All Reports</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="moderation-reports-grid" id="moderationReportsContainer">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. ADMIN CONSOLE VIEW (ADMIN & SUPER ADMIN) -->
+            <section id="view-admin" class="app-view">
+                <div class="admin-container">
+                    <!-- Admin Top KPI Cards -->
+                    <div class="admin-kpi-grid" id="adminKpiGrid">
+                        <div class="kpi-card card">
+                            <div class="kpi-icon bg-primary"><i class="fa-solid fa-users"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">Total Verified Students</span>
+                                <h3 class="kpi-value" id="kpiTotalUsers">0</h3>
+                            </div>
+                        </div>
+                        <div class="kpi-card card">
+                            <div class="kpi-icon bg-success"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">Active Today</span>
+                                <h3 class="kpi-value" id="kpiActiveToday">0</h3>
+                            </div>
+                        </div>
+                        <div class="kpi-card card">
+                            <div class="kpi-icon bg-indigo"><i class="fa-solid fa-images"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">Total Campus Posts</span>
+                                <h3 class="kpi-value" id="kpiTotalPosts">0</h3>
+                            </div>
+                        </div>
+                        <div class="kpi-card card">
+                            <div class="kpi-icon bg-warning"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">Pending Reports</span>
+                                <h3 class="kpi-value" id="kpiPendingReports">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Navigation Tabs -->
+                    <div class="admin-tabs-card card">
+                        <div class="admin-tabs">
+                            <button class="admin-tab active" data-admintab="users" onclick="switchAdminTab('users')">
+                                <i class="fa-solid fa-user-gear"></i> User Management
+                            </button>
+                            <button class="admin-tab" data-admintab="domains" onclick="switchAdminTab('domains')">
+                                <i class="fa-solid fa-at"></i> Allowed University Domains
+                            </button>
+                            <button class="admin-tab" data-admintab="settings" onclick="switchAdminTab('settings')">
+                                <i class="fa-solid fa-gears"></i> University Settings
+                            </button>
+                            <button class="admin-tab" data-admintab="audit" onclick="switchAdminTab('audit')">
+                                <i class="fa-solid fa-clipboard-list"></i> Security Audit Logs
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Admin Tab 1: User Management -->
+                    <div id="adminTabUsers" class="admin-tab-pane active card">
+                        <div class="admin-pane-header">
+                            <h3>Student & Staff Directory</h3>
+                            <div class="pane-actions">
+                                <input type="text" id="adminUserSearch" placeholder="Search by name, email, student ID..." oninput="searchAdminUsers(event)">
+                                <select id="adminRoleFilter" onchange="filterAdminUsers()">
+                                    <option value="all">All Roles</option>
+                                    <option value="student">Students</option>
+                                    <option value="moderator">Moderators</option>
+                                    <option value="admin">Admins</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="adminUsersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Student / User</th>
+                                        <th>University Email</th>
+                                        <th>Department & Course</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUsersTableBody">
+                                    <!-- Rendered dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Admin Tab 2: Allowed University Domains -->
+                    <div id="adminTabDomains" class="admin-tab-pane card" style="display:none;">
+                        <div class="admin-pane-header">
+                            <div>
+                                <h3>Allowed University Email Domains</h3>
+                                <p>Control which university email domains are authorized to register accounts on UniGram.</p>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openAddDomainModal()">
+                                <i class="fa-solid fa-plus"></i> Add Domain
+                            </button>
+                        </div>
+                        <div class="domains-list" id="adminDomainsList">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Admin Tab 3: University Settings -->
+                    <div id="adminTabSettings" class="admin-tab-pane card" style="display:none;">
+                        <div class="admin-pane-header">
+                            <h3>Platform & University Configuration</h3>
+                        </div>
+                        <form id="universitySettingsForm" onsubmit="saveUniversitySettings(event)" class="settings-form">
+                            <div class="form-group">
+                                <label>University Name</label>
+                                <input type="text" id="settingUniName" name="university_name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Campus Location / Addresses</label>
+                                <input type="text" id="settingCampusLoc" name="campus_location" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>New Student Registrations</label>
+                                    <select id="settingRegEnabled" name="registration_enabled">
+                                        <option value="true">Enabled (Open for students)</option>
+                                        <option value="false">Disabled (Paused)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Require Email OTP Verification</label>
+                                    <select id="settingOtpRequired" name="require_email_verification">
+                                        <option value="true">Enabled (Strict verification)</option>
+                                        <option value="false">Disabled</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Admin Tab 4: Audit Logs -->
+                    <div id="adminTabAudit" class="admin-tab-pane card" style="display:none;">
+                        <div class="admin-pane-header">
+                            <h3>Security & Admin Action Audit Trail</h3>
+                            <p>Real-time tamper-evident log of administrative actions, user role modifications, and moderation decisions.</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Staff Member</th>
+                                        <th>Action</th>
+                                        <th>Target</th>
+                                        <th>Reason / Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminAuditTableBody">
+                                    <!-- Rendered dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+        <nav class="mobile-bottombar mobile-only">
+            <a href="#feed" class="mobile-nav-item active" data-view="feed" onclick="navigateTo('feed')">
+                <i class="fa-solid fa-house-chimney"></i>
+                <span>Home</span>
+            </a>
+            <a href="#discover" class="mobile-nav-item" data-view="discover" onclick="navigateTo('discover')">
+                <i class="fa-solid fa-compass"></i>
+                <span>Explore</span>
+            </a>
+            <button class="mobile-create-fab" onclick="openCreatePostModal()" title="Create Post">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <a href="#events" class="mobile-nav-item" data-view="events" onclick="navigateTo('events')">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Events</span>
+            </a>
+            <a href="#profile" class="mobile-nav-item" data-view="profile" onclick="navigateTo('profile')">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- ==================== MODALS CONTAINER ==================== -->
+    
+    <!-- 1. REALISTIC TOP-AUTH + BOTTOM-INFO MODAL -->
+    <div class="auth-fullscreen-overlay" id="authModal" style="display:none;">
+        <!-- Animated Background Glow Mesh -->
+        <div class="auth-mesh-bg">
+            <div class="mesh-orb orb-1"></div>
+            <div class="mesh-orb orb-2"></div>
+            <div class="mesh-orb orb-3"></div>
+        </div>
+
+        <div class="auth-page-container">
+            <!-- Top Branding Header -->
+            <div class="auth-top-branding">
+                <div class="auth-crest-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="auth-top-title">UniGram</div>
+                <div class="auth-top-subtitle">Your Campus. Your Community.</div>
+                <div class="auth-verified-pill">
+                    <i class="fa-solid fa-shield-check"></i> University Verified Platform
+                </div>
+            </div>
+
+            <!-- ==================== TOP AUTH CARD ==================== -->
+            <div class="auth-main-card">
+                <!-- Mode Switcher Tabs (Sign In vs Sign Up) -->
+                <div class="auth-mode-switcher" id="authModeSwitcher">
+                    <button type="button" class="auth-mode-btn active" id="tabLoginBtn" onclick="switchAuthTab('login')">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+                    </button>
+                    <button type="button" class="auth-mode-btn" id="tabRegisterBtn" onclick="switchAuthTab('register')">
+                        <i class="fa-solid fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+
+                <!-- Fast 1-Click Demo Login Chips -->
+                <div class="auth-demo-bar" id="authDemoBar">
+                    <div class="demo-bar-title">
+                        <span><i class="fa-solid fa-bolt text-warning"></i> Instant 1-Click Demo Access:</span>
+                        <small class="text-muted">No typing required</small>
+                    </div>
+                    <div class="demo-chips-grid">
+                        <div class="demo-chip" onclick="quickLoginDemo('alex_chen', 'Student@123')">
+                            <span class="demo-chip-role">Student</span>
+                            <span class="demo-chip-name">Alex Chen (CS)</span>
+                        </div>
+                        <div class="demo-chip" onclick="quickLoginDemo('campus_mod', 'Mod@123')">
+                            <span class="demo-chip-role">Moderator</span>
+                            <span class="demo-chip-name">Prof. Clara Vance</span>
+                        </div>
+                        <div class="demo-chip" onclick="quickLoginDemo('campus_admin', 'Admin@123')">
+                            <span class="demo-chip-role">Dean / Admin</span>
+                            <span class="demo-chip-name">Dr. J. Hayes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1. SIGN IN FORM -->
+                <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                    <div class="auth-form-group">
+                        <label class="auth-label">Email Address or Username</label>
+                        <div class="auth-input-container">
+                            <input type="text" class="auth-input" id="loginInput" placeholder="yourname@gmail.com or username" required autocomplete="username">
+                            <i class="fa-solid fa-envelope auth-input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="auth-form-group">
+                        <div class="auth-label">
+                            <span>Password</span>
+                            <a href="javascript:void(0)" onclick="openInlineForgotFlow()" style="font-size:0.76rem; color:#818CF8;">Forgot password?</a>
+                        </div>
+                        <div class="auth-input-container">
+                            <input type="password" class="auth-input" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+                            <i class="fa-solid fa-lock auth-input-icon"></i>
+                            <i class="fa-regular fa-eye password-toggle-btn" id="toggleLoginPassword" onclick="togglePasswordVisibility('loginPassword', 'toggleLoginPassword')"></i>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+                        <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; color:#94A3B8; cursor:pointer;">
+                            <input type="checkbox" checked style="width:auto;"> Remember this university device
+                        </label>
+                    </div>
+
+                    <div id="loginErrorMsg" class="auth-alert-box error" style="display:none;"></div>
+
+                    <button type="submit" class="btn-auth-primary" id="loginSubmitBtn">
+                        <span>Sign In to UniGram</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <!-- Direct Link to Sign Up -->
+                    <div style="text-align:center; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.86rem; color:#94A3B8;">
+                        Don't have an account? 
+                        <a href="javascript:void(0)" onclick="switchAuthTab('register')" style="color:#818CF8; font-weight:700; text-decoration:underline; margin-left:4px;">
+                            <i class="fa-solid fa-user-plus"></i> Sign Up / Create Account
+                        </a>
+                    </div>
+                </form>
+
+                <!-- 2. SEAMLESS INSTAGRAM-STYLE REGISTRATION FORM -->
+                <form id="registerForm" style="display:none;" onsubmit="handleRegisterSubmit(event)">
+                    <!-- Profile Picture Selector -->
+                    <div class="auth-avatar-picker-wrap">
+                        <div class="auth-avatar-preview-circle" onclick="triggerRegAvatarSelect()" title="Click to choose profile picture">
+                            <img id="regAvatarPreview" src="/uploads/avatars/default.png" alt="Profile Picture">
+                            <div class="avatar-camera-overlay">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+                        </div>
+                        <input type="file" id="regAvatarInput" accept="image/*" style="display:none;" onchange="handleRegAvatarSelect(event)">
+                        <span class="avatar-helper-text" onclick="triggerRegAvatarSelect()"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Profile Photo</span>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="auth-form-group">
+                        <label class="auth-label">Full Name</label>
+                        <div class="auth-input-container">
+                            <input type="text" class="auth-input" id="regFullName" placeholder="e.g. Alex Chen" required autocomplete="name">
+                            <i class="fa-solid fa-user auth-input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Unique Username -->
+                    <div class="auth-form-group">
+                        <label class="auth-label">
+                            <span>Username</span>
+                            <span style="font-size:0.7rem; color:#818CF8;">Letters, numbers, underscores</span>
+                        </label>
+                        <div class="auth-input-container">
+                            <input type="text" class="auth-input" id="regUsername" placeholder="e.g. alex_chen24" required oninput="checkCustomUsernameAvailability()" autocomplete="off">
+                            <i class="fa-solid fa-at auth-input-icon"></i>
+                        </div>
+                        <small id="usernameStatusMsg" style="font-size:0.75rem; font-weight:600; margin-top:3px;"></small>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="auth-form-group">
+                        <label class="auth-label">Email Address</label>
+                        <div class="auth-input-container">
+                            <input type="email" class="auth-input" id="regEmail" placeholder="yourname@gmail.com" required autocomplete="email">
+                            <i class="fa-solid fa-envelope auth-input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="auth-form-group">
+                        <label class="auth-label">Date of Birth <span style="font-size:0.75rem; color:#94A3B8; font-weight:normal;">(Optional)</span></label>
+                        <div class="auth-input-container">
+                            <input type="date" class="auth-input" id="regDob" style="color-scheme: dark;">
+                            <i class="fa-solid fa-cake-candles auth-input-icon"></i>
+                        </div>
+                    </div>
+
+                    <!-- Department & Academic Year -->
+                    <div class="form-row">
+                        <div class="auth-form-group">
+                            <label class="auth-label">Department</label>
+                            <select id="regDepartment" class="auth-input" style="padding-left:14px;">
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Design & Media Arts">Design & Media Arts</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Biomedical Sciences">Biomedical Sciences</option>
+                                <option value="Business & Economics">Business & Economics</option>
+                                <option value="Law & Public Policy">Law & Public Policy</option>
+                                <option value="Humanities">Humanities</option>
+                            </select>
+                        </div>
+                        <div class="auth-form-group">
+                            <label class="auth-label">Academic Year</label>
+                            <select id="regYear" class="auth-input" style="padding-left:14px;">
+                                <option value="1st Year">1st Year (Freshman)</option>
+                                <option value="2nd Year">2nd Year (Sophomore)</option>
+                                <option value="3rd Year">3rd Year (Junior)</option>
+                                <option value="4th Year">4th Year (Senior)</option>
+                                <option value="Graduate / Masters">Graduate</option>
+                                <option value="PhD Candidate">PhD Candidate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="auth-form-group">
+                        <label class="auth-label">Create Password</label>
+                        <div class="auth-input-container">
+                            <input type="password" class="auth-input" id="regPassword" placeholder="Minimum 6 characters" required oninput="evaluatePasswordStrength(this.value)">
+                            <i class="fa-solid fa-lock auth-input-icon"></i>
+                            <i class="fa-regular fa-eye password-toggle-btn" id="toggleRegPassword" onclick="togglePasswordVisibility('regPassword', 'toggleRegPassword')"></i>
+                        </div>
+                        <div class="password-strength-wrap">
+                            <div class="strength-bar-track">
+                                <div class="strength-bar-fill" id="strengthBarFill"></div>
+                            </div>
+                            <span class="strength-text" id="strengthBarText">Password strength: Empty</span>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="auth-form-group">
+                        <label class="auth-label">Confirm Password</label>
+                        <div class="auth-input-container">
+                            <input type="password" class="auth-input" id="regConfirmPassword" placeholder="Repeat password" required oninput="checkPasswordMatch()">
+                            <i class="fa-solid fa-lock-check auth-input-icon"></i>
+                        </div>
+                        <small id="passwordMatchMsg" style="font-size:0.75rem; font-weight:600;"></small>
+                    </div>
+
+                    <div id="regErrorMsg" class="auth-alert-box error" style="display:none;"></div>
+
+                    <button type="submit" class="btn-auth-primary" id="btnCompleteReg" style="margin-top:10px;">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Create Account & Sign In</span>
+                    </button>
+
+                    <!-- Direct Link to Sign In -->
+                    <div style="text-align:center; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.86rem; color:#94A3B8;">
+                        Already have an account? 
+                        <a href="javascript:void(0)" onclick="switchAuthTab('login')" style="color:#818CF8; font-weight:700; text-decoration:underline; margin-left:4px;">
+                            <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In here
+                        </a>
+                    </div>
+                </form>
+
+                <!-- 3. INLINE FORGOT PASSWORD VIEW -->
+                <div id="forgotPasswordView" style="display:none;">
+                    <div style="margin-bottom:18px;">
+                        <h3 style="font-size:1.25rem; color:#FFFFFF; margin-bottom:4px;"><i class="fa-solid fa-key text-warning"></i> Reset Password</h3>
+                        <p style="font-size:0.84rem; color:#94A3B8;">Enter your registered email address to receive a password reset code.</p>
+                    </div>
+
+                    <div id="forgotStep1">
+                        <div class="auth-form-group">
+                            <label class="auth-label">Email Address</label>
+                            <div class="auth-input-container">
+                                <input type="email" class="auth-input" id="forgotEmail" placeholder="yourname@gmail.com" required>
+                                <i class="fa-solid fa-envelope auth-input-icon"></i>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-auth-primary" id="btnSendForgotOtp" onclick="handleSendForgotOtp()">
+                            <span>Send Reset Code</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <div id="forgotStep2" style="display:none;">
+                        <div class="auth-code-pill">
+                            <span><i class="fa-solid fa-key text-warning"></i> Reset Code:</span>
+                            <strong id="previewForgotOtp">------</strong>
+                        </div>
+                        <div class="auth-form-group">
+                            <label class="auth-label">6-Digit Reset Code</label>
+                            <input type="text" class="auth-input" id="forgotOtpInput" placeholder="123456" maxlength="6" required>
+                        </div>
+                        <div class="auth-form-group">
+                            <label class="auth-label">New Password</label>
+                            <input type="password" class="auth-input" id="forgotNewPassword" placeholder="Minimum 6 characters" required>
+                        </div>
+                        <button type="button" class="btn-auth-primary" id="btnSubmitNewPassword" onclick="handleSubmitNewPassword()">
+                            <span>Update Password & Sign In</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                    </div>
+
+                    <div style="text-align:center; margin-top:16px;">
+                        <a href="javascript:void(0)" onclick="closeInlineForgotFlow()" style="font-size:0.84rem; color:#818CF8; font-weight:600;">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Sign In
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== BOTTOM INFORMATIVE SECTION ==================== -->
+            <div class="auth-bottom-info-section">
+                <div class="info-section-header">
+                    <h2>Why UniGram?</h2>
+                    <p>A verified, safe, and private digital ecosystem built exclusively for our campus</p>
+                </div>
+
+                <div class="info-cards-grid">
+                    <div class="info-feature-card">
+                        <div class="info-icon-box icon-indigo">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <div class="info-texts">
+                            <h3>Direct & Group Messaging</h3>
+                            <p>End-to-end encrypted chats designed for study groups, project teams, and campus peers.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-feature-card">
+                        <div class="info-icon-box icon-emerald">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <div class="info-texts">
+                            <h3>24-Hour Campus Stories</h3>
+                            <p>Share lab breakthroughs, quad moments, and department stories that expire after 24 hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-feature-card">
+                        <div class="info-icon-box icon-amber">
+                            <i class="fa-solid fa-calendar-star"></i>
+                        </div>
+                        <div class="info-texts">
+                            <h3>Campus Events & Clubs</h3>
+                            <p>Discover hackathons, cultural fests, workshops, and guest lectures across all departments.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-feature-card">
+                        <div class="info-icon-box icon-purple">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div class="info-texts">
+                            <h3>Verified Campus Members Only</h3>
+                            <p>Strict university email verification ensures zero external spammers, bots, or advertisers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-trust-banner">
+                    <div class="trust-stat-item">
+                        <i class="fa-solid fa-circle-dot text-success"></i>
+                        <span><strong>400+ Active Students & Faculty</strong></span>
+                    </div>
+                    <div class="trust-stat-item">
+                        <i class="fa-solid fa-shield-halved text-primary"></i>
+                        <span><strong>Student IDs Encrypted</strong> & Private</span>
+                    </div>
+                    <div class="trust-stat-item">
+                        <i class="fa-solid fa-badge-check text-warning"></i>
+                        <span><strong>Official .edu</strong> Domain Verified</span>
+                    </div>
+                </div>
+
+                <div class="auth-bottom-footer">
+                    <span>© 2026 UniGram — University Private Social Network. All rights reserved.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CREATE POST MODAL -->
+    <div class="modal-overlay" id="createPostModal" style="display:none;">
+        <div class="modal-card card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-feather-pointed text-primary"></i> Create Campus Post</h3>
+                <button class="modal-close-btn" onclick="closeModal('createPostModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="createPostForm" onsubmit="handleCreatePostSubmit(event)">
+                <div class="post-creator-header">
+                    <img src="/uploads/avatars/default.png" alt="Avatar" class="avatar-sm" id="postModalAvatar">
+                    <div class="creator-meta">
+                        <span class="creator-name" id="postModalName">Student Name</span>
+                        <select id="postVisibility" class="select-sm">
+                            <option value="university">🎓 Campus Wide</option>
+                            <option value="followers">👥 Followers Only</option>
+                            <option value="private">🔒 Private Only Me</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <textarea id="postCaption" rows="4" placeholder="What's happening on campus? Add hashtags like #Hackathon #Robotics #CampusLife or mention @classmates..." required></textarea>
+                </div>
+
+                <!-- Media Dropzone & Preview -->
+                <div class="media-upload-area" id="postMediaDropzone" onclick="triggerPostMediaSelect()">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <span>Drag & drop photos/videos or <strong>browse files</strong></span>
+                    <small>Supports JPG, PNG, WEBP, MP4 (Max 25MB)</small>
+                </div>
+                <input type="file" id="postFileInput" multiple accept="image/*,video/*" style="display:none;" onchange="handlePostMediaSelect(event)">
+                
+                <div class="media-preview-strip" id="postMediaPreviewStrip"></div>
+
+                <div class="form-row mt-3">
+                    <div class="form-group">
+                        <div class="input-icon-wrap">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="postLocation" placeholder="Campus Location (e.g. Science Quad, Library 3rd Fl)">
+                        </div>
+                    </div>
+                    <div class="form-group admin-mod-only" id="announcementCheckboxGroup" style="display:none;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="postIsAnnouncement">
+                            <span>Pin as Official Campus Notice</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('createPostModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnPublishPost">Publish Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. CREATE STORY MODAL -->
+    <div class="modal-overlay" id="createStoryModal" style="display:none;">
+        <div class="modal-card card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-notch text-primary"></i> Share Campus Story</h3>
+                <button class="modal-close-btn" onclick="closeModal('createStoryModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="createStoryForm" onsubmit="handleCreateStorySubmit(event)">
+                <div class="story-preview-container" id="storyPreviewBox">
+                    <div class="story-placeholder-inner" onclick="triggerStoryMediaSelect()">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Click to choose Story Photo / Video</span>
+                    </div>
+                    <img id="storyMediaPreviewImg" src="" style="display:none;" alt="Story Preview">
+                    <div class="story-text-overlay-preview" id="storyTextOverlayPreview"></div>
+                    <div class="story-emoji-preview" id="storyEmojiPreview">🔥</div>
+                </div>
+                <input type="file" id="storyFileInput" accept="image/*,video/*" style="display:none;" onchange="handleStoryMediaSelect(event)">
+
+                <div class="form-group mt-3">
+                    <label>Story Caption / Overlay Text</label>
+                    <input type="text" id="storyTextInput" placeholder="e.g. Late night lab experiments ⚡" oninput="updateStoryPreviewText(event)">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Sticker Emoji</label>
+                        <select id="storyEmojiSelect" onchange="updateStoryPreviewEmoji(event)">
+                            <option value="🔥">🔥 Lit / Trending</option>
+                            <option value="🤖">🤖 Robotics / Tech</option>
+                            <option value="🎨">🎨 Art & Design</option>
+                            <option value="☕">☕ Coffee & Study</option>
+                            <option value="🏎️">🏎️ Motorsports</option>
+                            <option value="🧬">🧬 Bio & Science</option>
+                            <option value="📈">📈 Startups & Business</option>
+                            <option value="🎉">🎉 Campus Fest</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Department Badge</label>
+                        <input type="text" id="storyDeptTag" placeholder="e.g. CS & Robotics">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('createStoryModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btnPublishStory">Publish Story (24h)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. FULLSCREEN STORY VIEWER MODAL -->
+    <div class="story-viewer-modal" id="storyViewerModal" style="display:none;">
+        <div class="story-viewer-content">
+            <!-- Story Progress Bars -->
+            <div class="story-progress-bar-wrap" id="storyProgressBars"></div>
+            
+            <!-- Story User Header -->
+            <div class="story-viewer-header">
+                <img src="/uploads/avatars/default.png" alt="Avatar" class="avatar-sm" id="storyViewerAvatar">
+                <div class="story-viewer-meta">
+                    <span class="story-viewer-username" id="storyViewerUsername">Username</span>
+                    <span class="story-viewer-time" id="storyViewerTime">2h ago</span>
+                </div>
+                <div class="story-viewer-actions">
+                    <button class="story-action-btn" id="storyViewerDeleteBtn" style="display:none;" onclick="deleteCurrentActiveStory()" title="Delete Story"><i class="fa-solid fa-trash"></i></button>
+                    <button class="story-action-btn" onclick="closeStoryViewer()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <!-- Story Media Frame -->
+            <div class="story-media-frame" id="storyMediaFrame">
+                <img src="" id="storyViewerMediaImg" alt="Story">
+                <div class="story-overlay-text" id="storyViewerOverlayText"></div>
+                <div class="story-overlay-emoji" id="storyViewerOverlayEmoji"></div>
+            </div>
+
+            <!-- Story Navigation Touch Targets -->
+            <div class="story-nav-prev" onclick="prevStorySlide()"></div>
+            <div class="story-nav-next" onclick="nextStorySlide()"></div>
+
+            <!-- Story Bottom Viewers Footer (for Owner) -->
+            <div class="story-viewer-footer" id="storyViewerFooter">
+                <div class="viewers-count-pill" onclick="openStoryViewersListModal()">
+                    <i class="fa-solid fa-eye"></i>
+                    <span id="storyViewersCountText">0 viewers</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. STORY VIEWERS LIST MODAL -->
+    <div class="modal-overlay" id="storyViewersModal" style="display:none;">
+        <div class="modal-card card modal-sm">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-eye"></i> Story Viewers</h3>
+                <button class="modal-close-btn" onclick="closeModal('storyViewersModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="viewers-list" id="storyViewersList"></div>
+        </div>
+    </div>
+
+    <!-- 6. COMMENTS MODAL -->
+    <div class="modal-overlay" id="commentsModal" style="display:none;">
+        <div class="modal-card card modal-comments">
+            <div class="modal-header">
+                <h3>Comments & Discussion</h3>
+                <button class="modal-close-btn" onclick="closeModal('commentsModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="comments-modal-body" id="commentsModalBody"></div>
+            <div class="comment-composer-wrap">
+                <input type="text" id="commentInputModal" placeholder="Add a comment..." onkeydown="handleCommentInputKeyDown(event)">
+                <button class="btn btn-primary btn-sm" onclick="submitModalComment()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. REPORT CONTENT MODAL -->
+    <div class="modal-overlay" id="reportModal" style="display:none;">
+        <div class="modal-card card modal-sm">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-flag text-danger"></i> Report Content</h3>
+                <button class="modal-close-btn" onclick="closeModal('reportModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="reportForm" onsubmit="handleReportSubmit(event)">
+                <input type="hidden" id="reportContentType">
+                <input type="hidden" id="reportContentId">
+                <input type="hidden" id="reportReportedUserId">
+
+                <div class="form-group">
+                    <label>Reason for reporting</label>
+                    <select id="reportReason" required>
+                        <option value="Spam">Spam / Unsolicited Promotion</option>
+                        <option value="Harassment">Harassment or Bullying</option>
+                        <option value="Hate/abusive content">Hate Speech or Abusive Language</option>
+                        <option value="Fake account">Impersonation / Fake Student Profile</option>
+                        <option value="Inappropriate content">Inappropriate or Explicit Media</option>
+                        <option value="Copyright issue">Academic Dishonesty / Copyright Issue</option>
+                        <option value="Other">Other Community Guideline Violation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Additional Context (Optional)</label>
+                    <textarea id="reportDetails" rows="3" placeholder="Please provide specific details to help moderators review this issue."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('reportModal')">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Submit Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8. EDIT PROFILE MODAL -->
+    <div class="modal-overlay" id="editProfileModal" style="display:none;">
+        <div class="modal-card card">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close-btn" onclick="closeModal('editProfileModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="editProfileForm" onsubmit="handleEditProfileSubmit(event)">
+                <div class="edit-avatar-row" style="display:flex; align-items:center; gap:16px; margin-bottom:18px;">
+                    <img src="/uploads/avatars/default.png" alt="Avatar" class="avatar-lg" id="editProfileAvatarPreview" style="width:72px; height:72px; border-radius:50%; object-fit:cover;">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="triggerProfileAvatarSelect()">
+                            <i class="fa-solid fa-camera"></i> Change Photo
+                        </button>
+                        <button type="button" class="btn btn-sm" id="btnRemoveAvatar" onclick="handleRemoveAvatar()" style="background:rgba(239,68,68,0.12); color:#EF4444; border:1px solid rgba(239,68,68,0.25);">
+                            <i class="fa-solid fa-trash-can"></i> Remove Photo
+                        </button>
+                    </div>
+                    <input type="file" id="editProfileAvatarInput" accept="image/*" style="display:none;" onchange="handleProfileAvatarSelect(event)">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="editFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="editUsername" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="editBio" rows="3" placeholder="Tell your campus peers about yourself, your interests, projects, or clubs..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" id="editDepartment" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Degree / Program</label>
+                        <input type="text" id="editCourse" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Year / Level</label>
+                        <input type="text" id="editYear" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Account Privacy</label>
+                        <select id="editIsPrivate">
+                            <option value="0">Public on Campus (Recommended)</option>
+                            <option value="1">Private (Follow Requests Required)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editProfileModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 9. CREATE EVENT MODAL -->
+    <div class="modal-overlay" id="createEventModal" style="display:none;">
+        <div class="modal-card card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calendar-plus text-primary"></i> Host University Event</h3>
+                <button class="modal-close-btn" onclick="closeModal('createEventModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="createEventForm" onsubmit="handleCreateEventSubmit(event)">
+                <div class="form-group">
+                    <label>Event Title</label>
+                    <input type="text" id="eventTitle" placeholder="e.g. Apex Annual Hackathon 2026" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="eventDescription" rows="3" placeholder="What is this event about, schedule, prizes, prerequisites..." required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="text" id="eventTime" placeholder="e.g. 10:00 AM" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Venue / Campus Location</label>
+                        <input type="text" id="eventVenue" placeholder="e.g. Grand Ballroom & CS Atrium" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="eventCategory">
+                            <option value="Technology">Technology & Hackathon</option>
+                            <option value="Culture & Arts">Culture & Arts</option>
+                            <option value="Career">Career & Internships</option>
+                            <option value="Engineering">Engineering & Robotics</option>
+                            <option value="Sports">Sports & Athletics</option>
+                            <option value="Academic">Academic & Lectures</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Registration Link (Optional)</label>
+                    <input type="url" id="eventRegLink" placeholder="https://events.university.edu/register">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('createEventModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Publish Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 10. CREATE CLUB MODAL -->
+    <div class="modal-overlay" id="createClubModal" style="display:none;">
+        <div class="modal-card card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-people-group text-primary"></i> Create Campus Club / Society</h3>
+                <button class="modal-close-btn" onclick="closeModal('createClubModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="createClubForm" onsubmit="handleCreateClubSubmit(event)">
+                <div class="form-group">
+                    <label>Club Name</label>
+                    <input type="text" id="clubName" placeholder="e.g. Autonomous Robotics Society" required>
+                </div>
+                <div class="form-group">
+                    <label>Description & Mission</label>
+                    <textarea id="clubDescription" rows="3" placeholder="What does your club do? Meeting schedules, goals, activities..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="clubCategory">
+                        <option value="Technology & Robotics">Technology & Robotics</option>
+                        <option value="Arts & Media">Arts & Media</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Engineering & Motorsports">Engineering & Motorsports</option>
+                        <option value="Business & Startups">Business & Startups</option>
+                        <option value="Debate & Literature">Debate & Literature</option>
+                        <option value="Athletics">Athletics & Sports</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('createClubModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Club</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 11. ADD ALLOWED DOMAIN MODAL (ADMIN) -->
+    <div class="modal-overlay" id="addDomainModal" style="display:none;">
+        <div class="modal-card card modal-sm">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-at text-primary"></i> Add Allowed Domain</h3>
+                <button class="modal-close-btn" onclick="closeModal('addDomainModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="addDomainForm" onsubmit="handleAddDomainSubmit(event)">
+                <div class="form-group">
+                    <label>Domain Suffix (without @)</label>
+                    <input type="text" id="newDomainName" placeholder="e.g. med.university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label>University / Faculty Description</label>
+                    <input type="text" id="newDomainUni" placeholder="e.g. Medical School Faculty" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addDomainModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Domain</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 12. NEW CONVERSATION MODAL -->
+    <div class="modal-overlay" id="newChatModal" style="display:none;">
+        <div class="modal-card card modal-sm">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-paper-plane text-primary"></i> New Message</h3>
+                <button class="modal-close-btn" onclick="closeModal('newChatModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="new-chat-search">
+                <input type="text" id="newChatUserSearch" placeholder="Search classmate by name or @username..." oninput="searchUsersForChat(event)">
+            </div>
+            <div class="new-chat-user-list" id="newChatUserList"></div>
+        </div>
+    </div>
+
+    <!-- 13. FOLLOWERS / FOLLOWING MODAL -->
+    <div class="modal-overlay" id="followersModal" style="display:none;">
+        <div class="modal-card card modal-sm">
+            <div class="modal-header">
+                <h3 id="followersModalTitle">Followers</h3>
+                <button class="modal-close-btn" onclick="closeModal('followersModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="followers-list-body" id="followersListBody"></div>
+        </div>
+    </div>
+
+    <!-- 14. PRIVACY & SETTINGS MODAL -->
+    <div class="modal-overlay" id="settingsModal" style="display:none;">
+        <div class="modal-card card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-gear text-primary"></i> Privacy & Account Settings</h3>
+                <button class="modal-close-btn" onclick="closeModal('settingsModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="settings-modal-body">
+                <div class="setting-toggle-row">
+                    <div>
+                        <strong>Show Online Status</strong>
+                        <p class="setting-sub">Allow other university students to see when you are active on UniGram.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="settingShowOnline" checked onchange="savePrivacySettings()">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-toggle-row">
+                    <div>
+                        <strong>Private Account</strong>
+                        <p class="setting-sub">Only approved followers can see your posts and stories.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="settingAccountPrivate" onchange="savePrivacySettings()">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting-toggle-row">
+                    <div>
+                        <strong>Direct Messages</strong>
+                        <p class="setting-sub">Who can send you direct messages on campus.</p>
+                    </div>
+                    <select id="settingAllowMessages" class="select-sm" onchange="savePrivacySettings()">
+                        <option value="everyone">All Verified Students</option>
+                        <option value="followers">Followers Only</option>
+                        <option value="none">No One</option>
+                    </select>
+                </div>
+                <div class="university-notice-box mt-3">
+                    <i class="fa-solid fa-shield-check text-success"></i>
+                    <span><strong>Student ID Privacy:</strong> Your Student ID is encrypted and strictly hidden from public view at all times.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="closeModal('settingsModal')">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEMO ACCOUNT SWITCHER MODAL -->
+    <div class="modal-overlay" id="demoSwitcherModal" style="display:none;" onclick="if(event.target===this)closeModal('demoSwitcherModal')">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3>Switch Demo Account</h3>
+                <button class="modal-close-btn" onclick="closeModal('demoSwitcherModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="demo-account-list">
+                    <div class="demo-acc-item" onclick="switchDemoAccount('alex_chen'); closeModal('demoSwitcherModal');">
+                        <img src="/uploads/avatars/default.png" class="avatar-sm">
+                        <div class="demo-acc-meta">
+                            <span class="demo-acc-name">Alex Chen</span>
+                            <span class="demo-acc-role">CS Student (Regular User)</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right-to-bracket text-primary"></i>
+                    </div>
+                    <div class="demo-acc-item" onclick="switchDemoAccount('campus_mod'); closeModal('demoSwitcherModal');">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="avatar-sm">
+                        <div class="demo-acc-meta">
+                            <span class="demo-acc-name">Prof. Clara Vance</span>
+                            <span class="demo-acc-role">Campus Moderator</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right-to-bracket text-primary"></i>
+                    </div>
+                    <div class="demo-acc-item" onclick="switchDemoAccount('campus_admin'); closeModal('demoSwitcherModal');">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150" class="avatar-sm">
+                        <div class="demo-acc-meta">
+                            <span class="demo-acc-name">Dr. Jonathan Hayes</span>
+                            <span class="demo-acc-role">Dean / Campus Admin</span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right-to-bracket text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/state.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/feed.js"></script>
+    <script src="/js/stories.js"></script>
+    <script src="/js/profile.js"></script>
+    <script src="/js/search.js"></script>
+    <script src="/js/chat.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/events.js"></script>
+    <script src="/js/clubs.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

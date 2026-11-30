@@ -1,0 +1,78 @@
+/* Instagram-Style Pure Black Dark Mode */
+[data-theme="dark"] {
+    --bg-main: #000000;
+    --bg-card: #000000;
+    --bg-card-subtle: #121212;
+    --bg-input: #121212;
+    --border-color: #262626;
+    --border-focus: #0095F6;
+    
+    --text-main: #F5F5F5;
+    --text-muted: #A8A8A8;
+    --text-subtle: #737373;
+    
+    --primary: #0095F6;
+    --primary-hover: #1877F2;
+    --primary-light: rgba(0, 149, 246, 0.15);
+    --primary-glow: rgba(0, 149, 246, 0.35);
+
+    --accent: #0095F6;
+    --accent-glow: rgba(0, 149, 246, 0.3);
+
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="dark"] .card {
+    border-color: #262626;
+    background: #000000;
+}
+
+[data-theme="dark"] .sidebar {
+    background: #000000;
+    border-right-color: #262626;
+}
+
+[data-theme="dark"] .modal-card {
+    background: #262626;
+    border-color: #363636;
+}
+
+[data-theme="dark"] .nav-item.active {
+    background: transparent;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .quick-post-input {
+    background: #162032;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .data-table th {
+    background: #172033;
+    border-color: #2D3748;
+}
+
+[data-theme="dark"] .data-table td {
+    border-color: #232D3F;
+}
+
+[data-theme="dark"] .data-table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .toast {
+    background: #162032;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .mobile-topbar,
+[data-theme="dark"] .mobile-bottombar {
+    background: #0D1322;
+    border-color: rgba(255, 255, 255, 0.08);
+}
